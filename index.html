@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Софіївсько-Борщагівський ліцей</title>
+
+  <!-- Підключення шрифтів Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       ЗМІННІ КОЛЬОРІВ ТА ШРИФТІВ
+    ============================================= */
+    :root {
+      --blue-dark:    #1a3a6b;   /* темно-синій — заголовки */
+      --blue-mid:     #2563a8;   /* середній синій — акцент */
+      --blue-light:   #3b82f6;   /* яскравий синій — кнопки, посилання */
+      --blue-pale:    #dbeafe;   /* блідо-синій — фон карточок */
+      --text-dark:    #1e2d3d;   /* майже чорний — основний текст */
+      --text-mid:     #475569;   /* сірий — другорядний текст */
+      --white:        #ffffff;
+      --bg:           #f0f5ff;   /* дуже світлий синюватий фон */
+      --shadow:       0 4px 18px rgba(37, 99, 168, 0.13);
+      --shadow-hover: 0 8px 30px rgba(37, 99, 168, 0.22);
+      --radius:       14px;
+    }
+
+    /* =============================================
+       СКИДАННЯ ТА БАЗОВІ СТИЛІ
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth; /* плавний скрол до якорів */
+    }
+
+    body {
+      font-family: 'PT Serif', Georgia, serif;
+      background-color: var(--bg);
+      color: var(--text-dark);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+
+    /* Стиль для заголовків — акцентний шрифт */
+    h1, h2, h3, nav {
+      font-family: 'Raleway', sans-serif;
+    }
+
+    /* =============================================
+       ШАПКА (HEADER)
+    ============================================= */
+    header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 100%);
+      color: var(--white);
+      text-align: center;
+      padding: 64px 24px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Декоративне коло позаду тексту */
+    header::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 240px;
+      height: 240px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+    }
+
+    /* Значок — емодзі книги */
+    .header-icon {
+      font-size: 52px;
+      display: block;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem); /* адаптивний розмір */
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      margin-top: 12px;
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      opacity: 0.85;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =============================================
+       НАВІГАЦІЯ
+    ============================================= */
+    nav {
+      background: var(--white);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: sticky; /* прилипає до верху при скролі */
+      top: 0;
+      z-index: 100;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;       /* перенос на маленьких екранах */
+      list-style: none;
+      gap: 0;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    nav ul li a {
+      display: block;
+      padding: 18px 28px;
+      text-decoration: none;
+      color: var(--blue-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.3px;
+      border-bottom: 3px solid transparent; /* прихована лінія під посиланням */
+      transition: color 0.25s, border-color 0.25s, background 0.25s;
+    }
+
+    /* Hover-ефект: посилання підсвічується */
+    nav ul li a:hover {
+      color: var(--blue-light);
+      border-bottom-color: var(--blue-light);
+      background: var(--blue-pale);
+    }
+
+    /* =============================================
+       ОСНОВНИЙ ВМІСТ
+    ============================================= */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    /* =============================================
+       СЕКЦІЯ (РОЗДІЛ)
+    ============================================= */
+    section {
+      margin-bottom: 52px;
+    }
+
+    /* Заголовок секції з лінією-акцентом */
+    .section-title {
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+      font-weight: 700;
+      color: var(--blue-dark);
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--blue-light);
+      display: inline-block;
+    }
+
+    /* =============================================
+       КАРТОЧКИ
+    ============================================= */
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    /* Hover: карточка злегка піднімається */
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    /* Текст всередині карточки "Про ліцей" */
+    .about-text {
+      color: var(--text-mid);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .about-text p + p {
+      margin-top: 14px;
+    }
+
+    /* =============================================
+       СІТКА КАРТОЧОК (для інформації та контактів)
+    ============================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    /* Карточка з іконкою */
+    .info-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.3s, transform 0.3s;
+      border-top: 4px solid var(--blue-light); /* кольорова смужка зверху */
+    }
+
+    .info-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+
+    /* Іконка-емодзі всередині карточки */
+    .info-card .card-icon {
+      font-size: 30px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    /* Підпис (мітка) поля */
+    .info-card .card-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--blue-light);
+      margin-bottom: 4px;
+    }
+
+    /* Значення поля */
+    .info-card .card-value {
+      font-size: 1rem;
+      color: var(--text-dark);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    /* Посилання в контактній карточці */
+    .info-card a {
+      color: var(--blue-mid);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .info-card a:hover {
+      color: var(--blue-light);
+      text-decoration: underline;
+    }
+
+    /* =============================================
+       ПІДВАЛ (FOOTER)
+    ============================================= */
+    footer {
+      background: var(--blue-dark);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 28px 20px;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.3px;
+    }
+
+    footer span {
+      color: var(--white);
+      font-weight: 600;
+    }
+
+    /* =============================================
+       АДАПТИВНІСТЬ ДЛЯ МОБІЛЬНИХ ПРИСТРОЇВ
+    ============================================= */
+    @media (max-width: 600px) {
+      header {
+        padding: 44px 16px 40px;
+      }
+
+      nav ul li a {
+        padding: 14px 16px;
+        font-size: 0.88rem;
+      }
+
+      main {
+        padding: 32px 14px 48px;
+      }
+
+      .card {
+        padding: 22px 18px;
+      }
+
+      .info-card {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ШАПКА ==================== -->
+  <header>
+    <span class="header-icon">📚</span>
+    <h1>Софіївсько-Борщагівський ліцей</h1>
+    <p>Заклад загальної середньої освіти · Бучанський район, Київська область</p>
+  </header>
+
+  <!-- ==================== НАВІГАЦІЯ ==================== -->
+  <nav>
+    <ul>
+      <li><a href="#about">Про ліцей</a></li>
+      <li><a href="#info">Інформація</a></li>
+      <li><a href="#contacts">Контакти</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== ОСНОВНИЙ ВМІСТ ==================== -->
+  <main>
+
+    <!-- РОЗДІЛ 1: ПРО ЛІЦЕЙ -->
+    <section id="about">
+      <h2 class="section-title">Про ліцей</h2>
+      <div class="card">
+        <div class="about-text">
+          <p>
+            Софіївсько-Борщагівський ліцей — сучасний заклад загальної середньої освіти, 
+            розташований у Бучанському районі Київської області. Ліцей забезпечує здобуття 
+            якісної освіти учнями різних вікових груп відповідно до державних стандартів 
+            України.
+          </p>
+          <p>
+            Наш навчальний заклад прагне до гармонійного розвитку особистості кожного учня: 
+            формує критичне мислення, творчі здібності та громадянську відповідальність. 
+            Педагогічний колектив ліцею — досвідчені та відданні своїй справі вчителі, 
+            які обирають індивідуальний підхід до кожної дитини.
+          </p>
+          <p>
+            Ліцей активно впроваджує сучасні освітні технології, організовує позакласну 
+            діяльність, гуртки та спортивні секції, забезпечуючи всебічний розвиток учнів 
+            у безпечному та сприятливому середовищі.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 2: ОСНОВНА ІНФОРМАЦІЯ -->
+    <section id="info">
+      <h2 class="section-title">Основна інформація</h2>
+      <div class="cards-grid">
+
+        <div class="info-card">
+          <span class="card-icon">🏫</span>
+          <div class="card-label">Тип закладу</div>
+          <div class="card-value">Ліцей (заклад загальної середньої освіти)</div>
+        </div>
+
+        <div class="info-card">
+          <span class="card-icon">📍</span>
+          <div class="card-label">Адреса</div>
+          <div class="card-value">
+            с. Софіївська Борщагівка,<br>
+            Бучанський район,<br>
+            Київська область, Україна
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span class="card-icon">👤</span>
+          <div class="card-label">Директор</div>
+          <div class="card-value">Керівник закладу<br><em style="color: var(--text-mid); font-size:0.92rem;">уточніть на сайті школи</em></div>
+        </div>
+
+        <div class="info-card">
+          <span class="card-icon">📅</span>
+          <div class="card-label">Навчальний рік</div>
+          <div class="card-value">2024 — 2025<br>5 днів на тиждень</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- РОЗДІЛ 3: КОНТАКТИ -->
+    <section id="contacts">
+      <h2 class="section-title">Контакти</h2>
+      <div class="cards-grid">
+
+        <div class="info-card">
+          <span class="card-icon">📞</span>
+          <div class="card-label">Телефон</div>
+          <div class="card-value">
+            <a href="tel:+380000000000">+38 (000) 000-00-00</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span class="card-icon">✉️</span>
+          <div class="card-label">Електронна пошта</div>
+          <div class="card-value">
+            <a href="mailto:school@example.com">school@example.com</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span class="card-icon">🌐</span>
+          <div class="card-label">Вебсайт</div>
+          <div class="card-value">
+            <a href="https://example.com" target="_blank" rel="noopener">example.com.ua</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span class="card-icon">🕘</span>
+          <div class="card-label">Години роботи</div>
+          <div class="card-value">Пн–Пт: 08:00 – 17:00<br>Сб–Нд: вихідний</div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ПІДВАЛ ==================== -->
+  <footer>
+    <p>© 2025 <span>Софіївсько-Борщагівський ліцей</span>. Усі права захищено.</p>
+    <p style="margin-top:6px;">Бучанський район · Київська область · Україна</p>
+  </footer>
+
+</body>
+</html>
